@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>导弹突击 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-l">
+      <span id="lvName"></span>
+      <span class="stat"><i>SPEED</i><b id="hudSpeed">0</b></span>
+      <span class="stat"><i>CHECKPOINTS</i><b id="hudCp">0/0</b></span>
+      <span class="stat"><i>STYLE</i><b id="hudStyle">0</b></span>
+    </div>
+    <div class="hud-r">
+      <span id="hudTime">0.00s</span>
+      <span id="hudBest"></span>
+      <button type="button" id="btnRestart" class="mini">重来</button>
+      <button type="button" id="btnMenu" class="mini">菜单</button>
+    </div>
+  </div>
+
+  <div id="idleHint" class="hidden">拖拽屏幕转向 · 按住「点火」发射</div>
+
+  <div id="pad" class="hidden">
+    <div class="pad-r">
+      <button type="button" id="btnHook" class="pbtn s">钩</button>
+      <button type="button" id="btnBoost" class="pbtn s">冲</button>
+      <button type="button" id="btnSlow" class="pbtn s">慢</button>
+      <button type="button" id="btnChute" class="pbtn s">伞</button>
+      <button type="button" id="btnThrust" class="pbtn big">点火</button>
+    </div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="menu-box">
+      <div class="logo">导弹突击</div>
+      <div class="logo-cn">MISSILE ASSAULT 3D</div>
+      <div class="tagline">一枚导弹，在方块峡谷里追着目标飞。<br>穿过去，炸掉它，把用时压到最短。</div>
+      <button type="button" id="btnStart" class="main-btn">开始任务</button>
+      <button type="button" id="btnLevels" class="ghost-btn">选择关卡</button>
+      <div class="menu-row">
+        <button type="button" id="btnSkin" class="ghost-btn">涂装：红白</button>
+        <button type="button" id="btnSkinEdit" class="ghost-btn">涂装工坊</button>
+      </div>
+      <div class="tips">屏幕拖拽 转向　·　点火 推油门　·　钩 抓钩摆荡　·　冲 超冲　·　慢 慢动作　·　伞 减速</div>
+    </div>
+  </div>
+
+  <div id="result" class="overlay hidden">
+    <div class="panel">
+      <div id="resTitle">命中！</div>
+      <div id="resTime">0.00s</div>
+      <div id="resBest"></div>
+      <div id="resStyle"></div>
+      <div class="row">
+        <button type="button" id="resMenu" class="ghost-btn">菜单</button>
+        <button type="button" id="resRetry" class="ghost-btn">重来</button>
+        <button type="button" id="resNext" class="main-btn">下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="levels" class="overlay hidden">
+    <div class="panel">
+      <div class="panel-title">选择关卡</div>
+      <div id="lvGrid"></div>
+      <div class="row">
+        <button type="button" id="lvEditBtn" class="ghost-btn">关卡工坊</button>
+        <button type="button" id="lvClose" class="ghost-btn">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lvEdit" class="overlay hidden">
+    <div class="panel lv-panel">
+      <div class="panel-title">关卡工坊</div>
+      <div class="lv-wrap">
+        <canvas id="lvMap" width="320" height="300"></canvas>
+        <div class="lv-side">
+          <div class="lv-tip">点亮格子 = 放一堵墙<br>（宽 10 · 高 6 · 深 6）<br>再点一下取消。</div>
+          <div id="lvCount" class="lv-count">墙 0 堵</div>
+          <div class="row">
+            <button type="button" id="lvClear" class="ghost-btn">清空</button>
+            <button type="button" id="lvBack" class="ghost-btn">返回</button>
+          </div>
+          <button type="button" id="lvTest" class="main-btn">试玩</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="skinEdit" class="overlay hidden">
+    <div class="panel sk-panel">
+      <div class="panel-title">涂装工坊</div>
+      <div class="sk-wrap">
+        <canvas id="skPrev" width="300" height="200"></canvas>
+        <div class="sk-right">
+          <div class="sk-label">弹身色带 · 点一格选部位</div>
+          <div id="skSegs" class="sk-segs"></div>
+          <div id="skExtras" class="sk-segs sk-ex"></div>
+          <div class="sk-label">点颜色涂上去</div>
+          <div id="skPal" class="sk-pal"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" id="skRand" class="ghost-btn">随机</button>
+        <button type="button" id="skReset" class="ghost-btn">重置</button>
+        <button type="button" id="skClose" class="main-btn">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate">← 把手机横过来玩</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
